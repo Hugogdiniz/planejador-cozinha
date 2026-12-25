@@ -4,7 +4,7 @@ Página única para montar a cozinha em escala: planta, vista 3D e vista de fren
 
 - Abra `index.html` ou publique a pasta como site estático. Não há build nem dependências para instalar.
 - Depois da primeira visita, funciona sem internet. Os manuais e anúncios precisam de internet.
-- **Copiar link desta cozinha** leva a arrumação para outro aparelho.
+- **Compartilhar** e **Copiar link** levam a arrumação para outro aparelho.
 
 ## Publicar na Vercel
 

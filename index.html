@@ -62,7 +62,7 @@ a{color:var(--ok)}
 #say{min-height:24px;font-size:15px;color:var(--mut)}
 </style></head><body>
 <header><div class="wrap"><h1>Planejador da cozinha</h1>
-<div class="row"><label for="preset">Começar de</label><select id="preset"></select><button id="save">Guardar versão</button><button id="leva" hidden>Copiar link desta cozinha</button></div>
+<div class="row"><label for="preset">Começar de</label><select id="preset"></select><button id="save">Guardar versão</button><button id="envia" hidden>Compartilhar</button><button id="leva" hidden>Copiar link</button></div>
 <div class="row" id="vers" style="width:100%"></div></div></header>
 
 <section id="stage"><div class="wrap">
@@ -666,7 +666,9 @@ $('cams').onclick=e=>{const k=e.target.dataset.c;if(!k||!R3)return;k=='mais'?R3.
 const solto=window.top===window&&/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname);
 const b64=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),d64=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
 const doLink=()=>{const m=location.hash.match(/^#c=([\w-]+)$/);if(!m)return;try{const o=JSON.parse(d64(m[1]));if(!Array.isArray(o.it))return;hist.push(snap());load(o);sel=-1}catch(e){}history.replaceState(null,'',location.pathname)};
-if(solto){$('leva').hidden=false;$('leva').onclick=async()=>{const u=location.origin+location.pathname+'#c='+b64(JSON.stringify(S)),b=$('leva');try{await navigator.clipboard.writeText(u);b.textContent='Link copiado'}catch(e){prompt('Copie o link:',u)}setTimeout(()=>b.textContent='Copiar link desta cozinha',2500)};navigator.serviceWorker?.register('sw.js').catch(()=>{});addEventListener('hashchange',()=>{doLink();stale();all()})}
+if(solto){const link=()=>location.origin+location.pathname+'#c='+b64(JSON.stringify(S)),copia=async()=>{const u=link(),b=$('leva');try{await navigator.clipboard.writeText(u);b.textContent='Link copiado'}catch(e){prompt('Copie o link:',u)}setTimeout(()=>b.textContent='Copiar link',2500)};
+$('leva').hidden=false;$('leva').onclick=copia;$('envia').hidden=!navigator.share;$('envia').onclick=async()=>{try{await navigator.share({title:'Minha cozinha',text:'Abra para ver a minha cozinha em planta e 3D:',url:link()})}catch(e){if(e.name!='AbortError')copia()}};
+navigator.serviceWorker?.register('sw.js').catch(()=>{});addEventListener('hashchange',()=>{doLink();stale();all()})}
 const start=d=>{if(d&&d.S)load(d.S);if(solto)doLink();geo();sync();cat();wl();vs();stale();all();const ro=new ResizeObserver(()=>{draw();elev()});ro.observe($('stage'));if(d&&d.med)$('med').click();if(d&&d.v3)mode(true)};
 window.claude?.hot?.snapshot(()=>({S,v3:view3,med}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
