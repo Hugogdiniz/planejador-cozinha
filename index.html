@@ -337,6 +337,7 @@ function issues(){const W=[],bad=new Set(),I=S.it;
   if(a.t=='cuba'||a.t=='pia'){const U=a.t=='pia'?bowl(a):Q,base=I.filter(b=>kd(b)=='base'&&hit(U,sh(b)));if(!base.length&&a.t=='cuba')W.push('A cuba está sem balcão embaixo.');
    base.forEach(b=>{const n=cx(b).ns;if(n){const[p,q]=loc(b,U);if(p<n[1]-.02&&q>n[0]+.02){bad.add(i);W.push('A cuba bate nas gavetas ou no forno do '+nm(b)+'.')}}})}
   for(let j=i+1;j<I.length;j++){const b=I[j],t=kd(b);if(t=='pessoa')continue;const ta=k=='tampo',tb=t=='tampo';if(ta!=tb)continue;if(hit(Q,sh(b))&&(ta||zhit(a,b))){bad.add(i);bad.add(j);W.push(nm(a)+' bate em '+nm(b)+'.')}}
+  if(a.t=='cook')for(let j=0;j<I.length;j++){const b=I[j],v=b.z-a.z-6;if(j!=i&&v>10&&v<79.9&&kd(b)=='aereo'&&hit(Q,sh(b))){bad.add(j);W.push(nm(b)+' está a '+br(v)+' cm da pedra do cooktop. O manual pede no mínimo 80 cm.')}}
   const z=zone(a);if(z&&!bad.has(i)){const o=I.find((b,j)=>j!=i&&!C[b.t].solto&&!['tampo','pessoa'].includes(kd(b))&&hit(z,sh(b),1)&&zhit(a,b));if(o)W.push(nm(a)+' não abre toda: bate em '+nm(o)+'.');else if(WL.some(w=>hit(z,w,1)))W.push(nm(a)+' não abre toda: bate na parede.')}});
  return[W,bad]}
 // passagem mais larga possivel entre a entrada e a area de servico
